@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reserve — AURELIA Hotel Collection</title>
+  <meta name="description" content="Complete your Aurelia reservation: dates, guests, add-ons and payment." />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23EBC98F'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' text-anchor='middle' fill='%23241a08'%3EA%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-page="concierge">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Concierge</p>
+        <h1 class="h2" style="margin-top:10px">Reserve your <em class="italic-accent">stay</em></h1>
+        <div class="steps" style="margin-top:20px">
+          <span class="step is-done"><b>01</b> Choose a house</span>
+          <span class="step is-current" id="step-2"><b>02</b> Details &amp; payment</span>
+          <span class="step" id="step-3"><b>03</b> Confirmation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- confirmation -->
+    <section class="section-tight" id="confirmed" hidden>
+      <div class="container">
+        <div class="confirm glass glass-strong">
+          <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+          <p class="eyebrow" style="justify-content:center">Reservation confirmed</p>
+          <h2 style="margin-top:12px">A lit door, <em class="italic-accent">as promised</em></h2>
+          <p class="lead" style="max-width:52ch;margin:16px auto 0">
+            We've emailed the details and sent a copy to the house. Anything changes, the concierge handles it.
+          </p>
+          <p class="ref" id="ref-code" style="margin-top:18px"></p>
+          <div class="grid grid-2" style="max-width:820px;margin:34px auto 0;text-align:left">
+            <div class="ticket glass" id="ticket"></div>
+            <div class="stack" style="--gap:14px">
+              <div class="glass" style="padding:20px;border-radius:var(--r-l)">
+                <h4 class="h4" style="font-family:var(--font-display)">What happens next</h4>
+                <ul class="stack" style="--gap:10px;margin-top:12px;font-size:.88rem;color:var(--ink-2)">
+                  <li>· Confirmation email within two minutes.</li>
+                  <li>· House calls to confirm arrival time.</li>
+                  <li>· Free cancellation until 48h before arrival.</li>
+                  <li>· Concierge line open 24/7 while you're booked.</li>
+                </ul>
+              </div>
+              <div class="cluster" style="--gap:10px">
+                <a class="btn btn-primary" href="index.html">Back to the collection</a>
+                <button class="btn btn-ghost" id="print-btn">Save a copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- checkout -->
+    <section class="section-tight" id="checkout-section">
+      <div class="container checkout">
+        <form id="form" novalidate>
+          <div class="glass" style="padding:clamp(20px,3vw,32px);border-radius:var(--r-l)">
+            <p class="eyebrow">Guest details</p>
+            <h3 class="h3" style="font-family:var(--font-display);margin-top:10px">Who's arriving?</h3>
+            <div class="form-grid" style="margin-top:20px">
+              <div class="field">
+                <label for="g-first">First name</label>
+                <input class="input" id="g-first" name="first" placeholder="Mira" autocomplete="given-name" required />
+              </div>
+              <div class="field">
+                <label for="g-last">Last name</label>
+                <input class="input" id="g-last" name="last" placeholder="Haldane" autocomplete="family-name" required />
+              </div>
+              <div class="field">
+                <label for="g-email">Email</label>
+                <input class="input" id="g-email" name="email" type="email" placeholder="you@somewhere.com" autocomplete="email" required />
+                <p class="hint" data-err="email"></p>
+              </div>
+              <div class="field">
+                <label for="g-phone">Phone</label>
+                <input class="input" id="g-phone" name="phone" type="tel" placeholder="+33 6 12 34 56" autocomplete="tel" />
+                <p class="hint">Only used if the house needs you.</p>
+              </div>
+              <div class="field full">
+                <label for="g-notes">Anything we should know?</label>
+                <textarea class="textarea" id="g-notes" name="notes" placeholder="Anniversary, allergies, late arrival…"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass" style="padding:clamp(20px,3vw,32px);border-radius:var(--r-l);margin-top:20px">
+            <div class="cluster" style="--gap:12px;justify-content:space-between">
+              <div>
+                <p class="eyebrow">Stay</p>
+                <h3 class="h3" style="font-family:var(--font-display);margin-top:10px">Dates &amp; guests</h3>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="change-dates">Change</button>
+            </div>
+            <div class="grid grid-3" style="margin-top:18px">
+              <div class="field">
+                <label>Arrival</label>
+                <button type="button" class="chip" data-dp="from" style="width:100%;justify-content:space-between">
+                  <b data-from>—</b><span class="dim">edit</span>
+                </button>
+              </div>
+              <div class="field">
+                <label>Departure</label>
+                <button type="button" class="chip" data-dp="to" style="width:100%;justify-content:space-between">
+                  <b data-to>—</b><span class="dim">edit</span>
+                </button>
+              </div>
+              <div class="field">
+                <label>Guests</label>
+                <div class="chip" data-guests style="width:100%;justify-content:space-between"></div>
+              </div>
+            </div>
+            <p class="hint" id="stay-note"></p>
+          </div>
+
+          <div class="glass" style="padding:clamp(20px,3vw,32px);border-radius:var(--r-l);margin-top:20px">
+            <p class="eyebrow">Add-ons</p>
+            <h3 class="h3" style="font-family:var(--font-display);margin-top:10px">Make it a stay, not a room</h3>
+            <div class="stack" id="addons" style="--gap:12px;margin-top:18px"></div>
+          </div>
+
+          <div class="glass" style="padding:clamp(20px,3vw,32px);border-radius:var(--r-l);margin-top:20px">
+            <p class="eyebrow">Payment</p>
+            <h3 class="h3" style="font-family:var(--font-display);margin-top:10px">How would you like to pay?</h3>
+            <div class="stack" id="pay-opts" style="--gap:10px;margin-top:18px">
+              <label class="pay-opt is-on">
+                <input type="radio" name="pay" value="card" checked />
+                <span>
+                  <b style="font-family:var(--font-display)">Card at checkout</b>
+                  <span class="hint" style="display:block">Charged the moment you confirm. 3-D Secure applies.</span>
+                </span>
+              </label>
+              <label class="pay-opt">
+                <input type="radio" name="pay" value="hold" />
+                <span>
+                  <b style="font-family:var(--font-display)">Pay at the house</b>
+                  <span class="hint" style="display:block">We hold the room; you settle the bill on departure.</span>
+                </span>
+              </label>
+            </div>
+            <div class="form-grid" style="margin-top:18px" id="card-fields">
+              <div class="field full">
+                <label for="c-num">Card number</label>
+                <input class="input" id="c-num" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="c-exp">Expiry</label>
+                <input class="input" id="c-exp" placeholder="04 / 29" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="c-cvc">CVC</label>
+                <input class="input" id="c-cvc" placeholder="123" autocomplete="off" />
+              </div>
+            </div>
+            <p class="hint" style="margin-top:14px;display:flex;gap:8px;align-items:center">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              Demo checkout — nothing is charged and no data leaves this page.
+            </p>
+          </div>
+        </form>
+
+        <!-- -------------------------------------------------------- summary -->
+        <aside>
+          <div class="booking-card glass glass-strong">
+            <div class="cluster" style="--gap:12px;justify-content:space-between">
+              <p class="eyebrow">Summary</p>
+              <span class="tag tag-gold" id="sum-tag">House</span>
+            </div>
+            <div class="cluster" style="--gap:14px;margin-top:14px">
+              <img id="sum-img" src="assets/img/hero.svg" alt="" style="width:76px;height:76px;border-radius:14px;object-fit:cover" />
+              <div>
+                <b id="sum-name" style="font-family:var(--font-display);font-size:1.05rem">—</b>
+                <div class="hint" id="sum-place">—</div>
+                <div class="hint" id="sum-room">—</div>
+              </div>
+            </div>
+            <div class="line-items" id="sum-lines" style="margin-top:16px"></div>
+            <button class="btn btn-primary btn-block btn-lg" id="confirm" style="margin-top:18px">Confirm reservation</button>
+            <p class="hint" style="text-align:center;margin-top:12px">Free cancellation · No booking fees</p>
+          </div>
+          <div class="notice" style="margin-top:16px">
+            Prefer a human? The concierge answers in about twelve minutes, day or night.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- policy -->
+    <section class="section" id="policy">
+      <div class="container" style="max-width:820px">
+        <div class="reveal">
+          <p class="eyebrow">Policy</p>
+          <h2>The small print, briefly</h2>
+        </div>
+        <div class="acc reveal" data-delay="1" style="margin-top:24px">
+          <div class="acc-item">
+            <button class="acc-head">Cancellation<span class="plus">+</span></button>
+            <div class="acc-body">Free until 48 hours before arrival. After that, one night is charged. Houses occasionally waive this — they usually do.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head">Arrival &amp; departure<span class="plus">+</span></button>
+            <div class="acc-body">Check-in from 14:00, check-out by 11:00. Early arrival is a request, never a promise — but the bar is always open.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head">Children &amp; extra beds<span class="plus">+</span></button>
+            <div class="acc-body">Most houses welcome children under 14. Extra beds are $40 a night where the room allows it.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head">Payment security<span class="plus">+</span></button>
+            <div class="acc-body">This is a portfolio build: card fields are cosmetic, nothing is transmitted, and no payment provider is contacted.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/booking.js"></script>
+</body>
+</html>

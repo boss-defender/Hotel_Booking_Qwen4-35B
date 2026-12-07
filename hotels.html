@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stays — AURELIA Hotel Collection</title>
+  <meta name="description" content="Browse the Aurelia collection: filter by destination, dates, price, rating and amenities." />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23EBC98F'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' text-anchor='middle' fill='%23241a08'%3EA%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-page="stays">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main">
+    <!-- ------------------------------------------------------ page header -->
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">The collection</p>
+        <h1 class="h2" style="margin-top:10px">
+          <span id="head-title">Every house, <em class="italic-accent">in one list</em></span>
+        </h1>
+        <div class="cluster" style="--gap:14px;margin-top:18px">
+          <button class="chip" data-dp="from" aria-label="Arrival date">
+            <span class="dim" style="text-transform:none;letter-spacing:0">Arrival</span>
+            <b data-from>—</b>
+          </button>
+          <button class="chip" data-dp="to" aria-label="Departure date">
+            <span class="dim" style="text-transform:none;letter-spacing:0">Departure</span>
+            <b data-to>—</b>
+          </button>
+          <div class="chip" data-guests-host>
+            <span class="dim" style="text-transform:none;letter-spacing:0">Guests</span>
+            <span data-guests></span>
+          </div>
+          <span class="chip" id="result-count">— houses</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------- layout -->
+    <section class="section-tight">
+      <div class="container browse">
+        <!-- filters ------------------------------------------------------ -->
+        <aside class="filters glass" id="filters" aria-label="Filters">
+          <div class="filters-head">
+            <h3 class="h4" style="font-family:var(--font-display)">Refine</h3>
+            <button class="btn btn-ghost btn-sm" id="reset-filters">Reset</button>
+          </div>
+
+          <div class="field">
+            <label for="f-q">Destination or house</label>
+            <input class="input" id="f-q" placeholder="Try “onsen” or “Lofoten”" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label>Nightly rate</label>
+            <div class="range"><input type="range" id="f-price" min="150" max="2000" step="50" value="2000" /></div>
+            <div class="cluster" style="--gap:8px;justify-content:space-between">
+              <span class="hint" id="price-label">Up to $2,000</span>
+              <span class="hint" id="price-nights">est. total</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Guest score</label>
+            <div class="cluster" style="--gap:8px">
+              <button class="chip is-active" data-rating="0">Any</button>
+              <button class="chip" data-rating="4.6">4.6+</button>
+              <button class="chip" data-rating="4.8">4.8+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Star rating</label>
+            <div class="cluster" style="--gap:8px" id="star-chips">
+              <button class="chip is-active" data-stars="0">Any</button>
+              <button class="chip" data-stars="4">4 ★</button>
+              <button class="chip" data-stars="5">5 ★</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Amenities</label>
+            <div class="amenity-list" id="amenity-list"></div>
+          </div>
+
+          <div class="field">
+            <label>Sort by</label>
+            <select class="select" id="f-sort">
+              <option value="recommended">Recommended</option>
+              <option value="price-asc">Rate: low to high</option>
+              <option value="price-desc">Rate: high to low</option>
+              <option value="rating">Guest score</option>
+              <option value="reviews">Most reviewed</option>
+            </select>
+          </div>
+        </aside>
+
+        <!-- results ------------------------------------------------------ -->
+        <div class="results">
+          <div class="results-head">
+            <span class="muted" id="results-note">Sorting by recommended</span>
+            <button class="btn btn-ghost btn-sm filters-toggle" id="filters-toggle">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M7 12h10M11 18h4"/></svg>
+              Filters
+            </button>
+          </div>
+          <div id="results" class="stack" style="--gap:16px"></div>
+          <div id="empty" class="glass" hidden style="padding:40px;text-align:center;border-radius:var(--r-l)">
+            <h3 class="h3" style="font-family:var(--font-display)">Nothing matches that yet</h3>
+            <p class="muted" style="margin-top:10px">Widen the rate or drop an amenity — the collection is small on purpose.</p>
+            <button class="btn btn-primary" id="empty-reset" style="margin-top:20px">Clear filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------- faq -->
+    <section class="section" id="faq">
+      <div class="container" style="max-width:820px">
+        <div class="reveal">
+          <p class="eyebrow">Before you book</p>
+          <h2>Questions, answered plainly</h2>
+        </div>
+        <div class="acc reveal" data-delay="1" style="margin-top:28px">
+          <div class="acc-item">
+            <button class="acc-head">Is the rate per room or per house?<span class="plus">+</span></button>
+            <div class="acc-body">Per room, per night, before taxes. Every house here charges the same rate it would charge you at the desk — we take no commission.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head">How late can I cancel?<span class="plus">+</span></button>
+            <div class="acc-body">Forty-eight hours before arrival on every booking marked “Free cancellation”. Beyond that, the house decides — usually kindly.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head">Do you hold rooms for a group?<span class="plus">+</span></button>
+            <div class="acc-body">Yes. Add a second room in the guests stepper and the second room is held at the same rate for up to six nights.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head">Is there a fee for the concierge?<span class="plus">+</span></button>
+            <div class="acc-body">No. The concierge is a person, not an upsell. Replies land in about twelve minutes during house hours.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/hotels.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AURELIA — A hotel collection worth the detour</title>
+  <meta name="description" content="AURELIA is a small collection of twelve houses: overwater villas, cedar onsen lodges and rooftop townhouses, chosen for light, food and silence." />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23EBC98F'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' text-anchor='middle' fill='%23241a08'%3EA%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main">
+    <!-- ================================================================ hero -->
+    <section class="hero" id="top">
+      <div class="hero-media">
+        <img src="assets/img/hero.svg" alt="Dusk over a calm bay, mountains and palms" fetchpriority="high" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-body">
+        <p class="eyebrow reveal is-in">Twelve houses · Nine countries · One standard</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Sleep somewhere</span></span>
+          <span class="line"><span>worth the <em class="italic-accent gold-text">detour</em>.</span></span>
+        </h1>
+        <p class="lead reveal" data-delay="1" style="max-width:52ch;margin-top:22px">
+          Overwater villas, cedar onsen lodges and rooftop townhouses — chosen for
+          light, food and silence. Book in four taps, arrive to a lit door.
+        </p>
+
+        <!-- search widget -->
+        <div class="searchbar glass glass-strong reveal" data-delay="2" style="margin-top:34px" role="search">
+          <div class="field">
+            <label for="q">Where</label>
+            <div class="cluster" style="--gap:10px">
+              <input class="input" id="q" list="places" placeholder="City, country or house" autocomplete="off" />
+              <datalist id="places"></datalist>
+            </div>
+          </div>
+          <button class="cell" data-dp="from" aria-label="Arrival date">
+            <span class="dim" style="font-size:.68rem;letter-spacing:.18em;text-transform:uppercase">Arrival</span>
+            <b data-from>—</b>
+          </button>
+          <button class="cell" data-dp="to" aria-label="Departure date">
+            <span class="dim" style="font-size:.68rem;letter-spacing:.18em;text-transform:uppercase">Departure</span>
+            <b data-to>—</b>
+          </button>
+          <div class="cell">
+            <span class="dim" style="font-size:.68rem;letter-spacing:.18em;text-transform:uppercase">Guests</span>
+            <div data-guests></div>
+          </div>
+          <div class="go">
+            <button class="btn btn-primary" id="search-go">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+              Search
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-meta reveal" data-delay="3" style="margin-top:26px">
+          <span class="cluster" style="--gap:8px"><span class="dot"></span> Free cancellation up to 48h</span>
+          <span class="cluster" style="--gap:8px"><span class="dot"></span> No booking fees, ever</span>
+          <span class="cluster" style="--gap:8px"><span class="dot"></span> Concierge replies in 12 min</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== stats -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="grid grid-4 reveal">
+          <div class="stat glass" style="padding:26px">
+            <div class="num">12</div>
+            <div class="label">Houses in collection</div>
+          </div>
+          <div class="stat glass" style="padding:26px">
+            <div class="num">4.8<span style="font-size:.5em"> / 5</span></div>
+            <div class="label">Average guest score</div>
+          </div>
+          <div class="stat glass" style="padding:26px">
+            <div class="num">96%</div>
+            <div class="label">Would stay again</div>
+          </div>
+          <div class="stat glass" style="padding:26px">
+            <div class="num">12<span style="font-size:.5em"> min</span></div>
+            <div class="label">Concierge reply time</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ stays -->
+    <section class="section" id="stays">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">The collection</p>
+            <h2>Featured <em class="italic-accent">stays</em></h2>
+            <p class="lead" style="margin-top:14px">
+              A rotated view of the houses with the best light this season. Every one has
+              been slept in by us at least once.
+            </p>
+          </div>
+          <a class="btn btn-ghost" href="hotels.html">See all 12
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="grid grid-3" id="stay-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= destinations -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Where we are</p>
+            <h2>Destinations that <em class="italic-accent">keep calling</em></h2>
+          </div>
+          <p class="lead">Sorted by how many guests return within eighteen months.</p>
+        </div>
+        <div class="grid" id="dest-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"></div>
+      </div>
+    </section>
+
+    <!-- ============================================== press / marquee band -->
+    <section class="section-tight" id="press">
+      <div class="container">
+        <div class="marquee reveal">
+          <div class="marquee-track" id="press-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= experiences -->
+    <section class="section" id="experiences">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Add to any stay</p>
+            <h2>Experiences, <em class="italic-accent">booked by the hour</em></h2>
+          </div>
+          <a class="btn btn-ghost" href="booking.html">Plan a stay
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="grid grid-2" id="exp-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= testimonials -->
+    <section class="section" id="voices">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:center">
+          <div class="reveal">
+            <p class="eyebrow">Guest voices</p>
+            <h2>What people say<br />after the <em class="italic-accent">lights go out</em></h2>
+            <div class="dots" id="quote-dots" style="margin-top:26px"></div>
+          </div>
+          <div class="quote-card glass reveal" data-delay="1" id="quote-card" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ cta -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="glass reveal" style="padding:clamp(30px,5vw,60px);text-align:center;border-radius:var(--r-xl)">
+          <p class="eyebrow" style="justify-content:center">Concierge</p>
+          <h2 style="margin-top:12px">Tell us the feeling.<br /><em class="italic-accent">We'll find the house.</em></h2>
+          <p class="lead" style="max-width:56ch;margin:18px auto 0">
+            Quiet with a view, loud with a kitchen, or somewhere with a bath you can hear the rain in.
+          </p>
+          <div class="cluster" style="--gap:12px;justify-content:center;margin-top:28px">
+            <a class="btn btn-primary btn-lg" href="booking.html">Start a booking</a>
+            <a class="btn btn-ghost btn-lg" href="hotels.html">Browse the collection</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

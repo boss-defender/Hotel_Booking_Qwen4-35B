@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>House — AURELIA Hotel Collection</title>
+  <meta name="description" content="House detail: rooms, availability calendar, amenities and guest reviews." />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23EBC98F'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' text-anchor='middle' fill='%23241a08'%3EA%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-page="stays">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main">
+    <!-- ------------------------------------------------------------ hero -->
+    <section class="detail-hero" id="hero">
+      <img id="hero-img" src="assets/img/hero.svg" alt="" />
+      <div class="container inner">
+        <div class="cluster" style="--gap:12px;justify-content:space-between;width:100%">
+          <div>
+            <div class="cluster" style="--gap:10px">
+              <span class="tag tag-gold" id="h-tag">House</span>
+              <span id="h-stars"></span>
+            </div>
+            <h1 class="h2" id="h-name" style="margin-top:12px">Loading…</h1>
+            <p class="detail-sub cluster" style="--gap:14px;margin-top:10px">
+              <span class="cluster" style="--gap:6px" id="h-place"></span>
+              <span class="cluster" style="--gap:8px" id="h-rating"></span>
+            </p>
+          </div>
+          <div class="cluster" style="--gap:10px">
+            <button class="icon-btn" id="fav-btn" aria-pressed="false" aria-label="Save this house"></button>
+            <a class="btn btn-ghost btn-sm" href="hotels.html">Back to list</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- gallery -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="gallery" id="gallery"></div>
+        <p class="hint" style="margin-top:10px">Tap any frame to enlarge. Every image is generated artwork — no stock photography.</p>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- layout -->
+    <section class="section-tight">
+      <div class="container detail-layout">
+        <div>
+          <!-- story -->
+          <div class="story reveal">
+            <p class="eyebrow">The house</p>
+            <h2 id="h-title">—</h2>
+            <p class="lead" id="h-blurb" style="margin-top:14px"></p>
+            <p class="pull" id="h-story"></p>
+          </div>
+
+          <!-- specs -->
+          <div class="reveal" style="margin-top:34px">
+            <div class="spec-list" id="specs"></div>
+          </div>
+
+          <!-- amenities -->
+          <div class="reveal" style="margin-top:38px">
+            <h3 class="h3" style="font-family:var(--font-display)">What's here</h3>
+            <ul class="amenity-grid" id="amenities" style="margin-top:18px"></ul>
+          </div>
+
+          <!-- rooms -->
+          <div class="reveal" style="margin-top:44px">
+            <div class="section-head" style="margin-bottom:18px">
+              <div>
+                <p class="eyebrow">Rooms</p>
+                <h3 class="h3" style="font-family:var(--font-display)">Choose your room</h3>
+              </div>
+              <span class="chip" id="room-count">—</span>
+            </div>
+            <div class="stack" id="rooms" style="--gap:14px"></div>
+          </div>
+
+          <!-- availability calendar -->
+          <div class="reveal" style="margin-top:44px">
+            <div class="section-head" style="margin-bottom:18px">
+              <div>
+                <p class="eyebrow">Availability</p>
+                <h3 class="h3" style="font-family:var(--font-display)">Rate calendar</h3>
+              </div>
+              <span class="hint">Per night, before taxes</span>
+            </div>
+            <div class="grid grid-3" id="calendars"></div>
+          </div>
+
+          <!-- experiences -->
+          <div class="reveal" style="margin-top:44px">
+            <div class="section-head" style="margin-bottom:18px">
+              <div>
+                <p class="eyebrow">Bookable add-ons</p>
+                <h3 class="h3" style="font-family:var(--font-display)">Experiences at this house</h3>
+              </div>
+            </div>
+            <div class="stack" id="exp-list" style="--gap:12px"></div>
+          </div>
+
+          <!-- reviews -->
+          <div class="reveal" style="margin-top:44px">
+            <div class="section-head" style="margin-bottom:18px">
+              <div>
+                <p class="eyebrow">Guest reviews</p>
+                <h3 class="h3" style="font-family:var(--font-display)"><span id="rv-count">—</span> reviews</h3>
+              </div>
+            </div>
+            <div class="split">
+              <div class="score-card glass">
+                <div>
+                  <div class="score-big" id="rv-score">—</div>
+                  <div class="hint">Overall score</div>
+                </div>
+                <div class="bars" style="flex:1" id="rv-bars"></div>
+              </div>
+              <div class="stack" id="rv-list" style="--gap:12px"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ------------------------------------------------ booking card -->
+        <aside>
+          <div class="booking-card glass glass-strong reveal" id="booking-card">
+            <p class="eyebrow">Reserve</p>
+            <div class="cluster" style="--gap:10px;margin-top:12px">
+              <button class="chip" data-dp="from">
+                <span class="dim" style="text-transform:none;letter-spacing:0">Arrival</span>
+                <b data-from>—</b>
+              </button>
+              <button class="chip" data-dp="to">
+                <span class="dim" style="text-transform:none;letter-spacing:0">Departure</span>
+                <b data-to>—</b>
+              </button>
+            </div>
+            <div class="cluster" style="--gap:10px;margin-top:10px">
+              <div class="chip">
+                <span class="dim" style="text-transform:none;letter-spacing:0">Guests</span>
+                <span data-guests></span>
+              </div>
+              <div class="chip" id="nights-chip">— nights</div>
+            </div>
+
+            <div class="field" style="margin-top:18px">
+              <label for="room-select">Room</label>
+              <select class="select" id="room-select"></select>
+            </div>
+
+            <div class="line-items" style="margin-top:18px" id="price-lines"></div>
+
+            <button class="btn btn-primary btn-block btn-lg" id="reserve" style="margin-top:18px">Reserve</button>
+            <p class="hint" style="text-align:center;margin-top:12px">Free cancellation · No booking fees</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- nearby -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Also worth the trip</p>
+            <h2>Other houses, <em class="italic-accent">same standard</em></h2>
+          </div>
+          <a class="btn btn-ghost" href="hotels.html">See all</a>
+        </div>
+        <div class="grid grid-3" id="nearby"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Gallery" aria-modal="true">
+    <button class="icon-btn lb-close" id="lb-close" aria-label="Close"></button>
+    <button class="icon-btn lb-nav lb-prev" id="lb-prev" aria-label="Previous"></button>
+    <button class="icon-btn lb-nav lb-next" id="lb-next" aria-label="Next"></button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lb-count" id="lb-count"></div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/hotel.js"></script>
+</body>
+</html>
