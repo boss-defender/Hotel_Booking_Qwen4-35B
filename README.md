@@ -4,6 +4,8 @@ A premium, glass-styled hotel booking website. Static HTML/CSS/JS — no build s
 no framework, no external assets. All imagery is generated locally as deterministic
 SVG; all fonts are self-hosted.
 
+Link: https://boss-defender.github.io/Hotel_Booking_Qwen4-35B
+
 ## Pages
 
 | Page      | File          | What it does                                                                |
